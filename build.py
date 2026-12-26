@@ -25,6 +25,7 @@ ADMIN_ADDRESS = "3754 الجنيفي، حي المصيف، الرياض 12465، 
 ADMIN_SHORT_ADDRESS = "RHYB3754"
 SERVICE_MODE = "نستقبل العملاء في مقرنا بحي النرجس، ونزور المنازل والفلل داخل الرياض لأعمال السباكة والكهرباء والإنارة."
 LAST_UPDATED = "2026-11-24"
+PAGE_LASTMOD = {"/services/leak-repair/": "2026-12-26"}
 
 TEMPLATES = ROOT / "templates"
 DEVELOPER_CREDIT = (TEMPLATES / "developer-credit.html").read_text(encoding="utf-8").strip()
@@ -34,6 +35,9 @@ DEVELOPER_HEAD = (TEMPLATES / "developer-head.html").read_text(encoding="utf-8")
 
 SERVICES = [
     dict(slug="leak-repair", request="عندي تسرب مياه وأحتاج فحصه", category="plumbing", icon="drop", title="كشف وإصلاح تسربات المياه", short="تتبّع مصدر التهريب ومعالجة المواسير والوصلات والمحابس وفق حالة الموقع.",
+         description="فحص تسرب المياه في منازل حي النرجس وأحياء الرياض. اذكر مكان البلل وأرسل صورة إذا كانت متاحة لتنسيق زيارة أبو محمد على 0576879421.",
+         contact_prompt="نزور المنازل في حي النرجس وأحياء الرياض. اذكر مكان البلل وأرسل صورة إذا كانت متاحة، ووضّح هل يظهر الماء باستمرار أو عند استخدام الحنفية.",
+         request_details="مكان البلل: \nمتى يظهر الماء؟ ",
          intro="بقعة رطوبة على الجدار، ارتفاع غير معتاد في استهلاك المياه، أو تنقيط مستمر أسفل المغسلة؛ كلها إشارات تستحق فحصًا مبكرًا. نقدم خدمة فحص وإصلاح تسربات المياه في الرياض بدءًا من تحديد المكان المحتمل للتسرب، ثم اختيار طريقة الإصلاح المناسبة للأنبوب أو الوصلة أو المحبس المتأثر.",
          detail="قد يظهر التسرب حول الخلاطات والسيفونات والسخانات، وقد يكون داخل تمديدات الحمام أو المطبخ. يبدأ التعامل مع الحالة بفهم وقت ظهور المياه ومكانها، وفحص الأجزاء الظاهرة والتوصيلات القريبة قبل تقرير ما إذا كانت المشكلة تحتاج استبدال قطعة، إعادة إحكام وصلة، أو معالجة جزء من التمديد. تختلف طريقة الفحص وحدود العمل بحسب إمكانية الوصول وطبيعة العطل، ولذلك لا نعِد بكشف كل حالة من دون فتح أو بتحديد التكلفة قبل المعاينة.",
          includes=["فحص الوصلات والمحابس والخلاطات الظاهرة", "معالجة تهريب الأنابيب بحسب موضع العطل", "استبدال القطع التالفة عند الحاجة بعد توضيحها", "مراجعة موضع الإصلاح وتشغيل المياه"],
@@ -210,7 +214,7 @@ def head(title, description, path, extra_schema=None, stylesheet=None):
     url=canonical(path)
     verification_tag = f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}">' if path == "/" else ""
     page_type = {"/about/": "AboutPage", "/contact/": "ContactPage"}.get(path, "WebPage")
-    page_schema = {"@type":page_type,"@id":url+"#webpage","url":url,"name":title,"description":description,"inLanguage":"ar-SA","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#business"},"dateModified":LAST_UPDATED}
+    page_schema = {"@type":page_type,"@id":url+"#webpage","url":url,"name":title,"description":description,"inLanguage":"ar-SA","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#business"},"dateModified":PAGE_LASTMOD.get(path, LAST_UPDATED)}
     if path.startswith("/services/") and path != "/services/":
         page_schema["mainEntity"] = {"@id": url + "#service"}
     elif path in ("/about/", "/contact/"):
@@ -240,7 +244,8 @@ def footer(service=None):
 def service_wa_url(service=None):
     if service is None:
         return wa_url("مرحبًا أبو محمد، أرغب في طلب خدمة سباكة أو كهرباء داخل الرياض. الحي: ... وتفاصيل الطلب: ...")
-    return wa_url(f"هلا أبو محمد، {service['request']}.\nالحي: \nالتفاصيل: ")
+    details = service.get("request_details", "التفاصيل: ")
+    return wa_url(f"هلا أبو محمد، {service['request']}.\nالحي: \n{details}")
 
 def ctas(service=None, inverse=False):
     return f'<div class="actions"><a class="btn btn-primary" href="{service_wa_url(service)}" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/assets/whatsapp.svg#wa"/></svg>راسلنا على واتساب</a><a class="btn btn-outline {"on-dark" if inverse else ""}" href="tel:{PHONE}">{icon("phone",19)} اتصل الآن</a></div>'
@@ -274,13 +279,14 @@ def service_page(s):
     cat=CATEGORIES[s['category']]
     path=f"/services/{s['slug']}/"
     title=f"{s['title']} بالرياض | {NAME}"
-    desc=f"{s['intro'][:145].rstrip(' ،.')}... تواصل مع أبو محمد على {PHONE} لطلب الخدمة داخل الرياض."
+    desc=s.get("description") or f"{s['intro'][:145].rstrip(' ،.')}... تواصل مع أبو محمد على {PHONE} لطلب الخدمة داخل الرياض."
+    contact_prompt=s.get("contact_prompt", "أرسل شرحًا مختصرًا للعطل واسم الحي في الرياض، أو اتصل مباشرة.")
     related=[r for r in SERVICES if r['category']==s['category'] and r['slug']!=s['slug']][:3]
     related_cards=''.join(service_card(r) for r in related)
     faq_q=f"هل تتوفر خدمة {s['title']} داخل الرياض؟"
     faq_a=f"نعم، يمكن طلب {s['title']} داخل مدينة الرياض. أرسل اسم الحي وتفاصيل الحالة للتنسيق."
     content=f'''<main id="main">{breadcrumbs([('كل الخدمات','/services/'),(s['title'],None)])}<section class="inner-hero"><div class="container inner-grid"><div><span class="eyebrow">{cat[0]} · مدينة الرياض</span><h1>{esc(s['title'])} <span>بالرياض</span></h1><p>{esc(s['intro'])}</p>{ctas(s)}</div><div class="inner-art {s['category']}"><span class="inner-art-circle">{icon(s['icon'],105)}</span><span class="art-caption">{cat[2]}</span></div></div></section>
-    <section class="section content-section"><div class="container content-grid"><article><span class="eyebrow">تفاصيل الخدمة</span><h2>حل يناسب حالة الموقع</h2><p>{esc(s['detail'])}</p><h2>متى تطلب هذه الخدمة؟</h2><p>إذا لاحظت إحدى الحالات التالية، يساعد وصف المشكلة والصور المتاحة على فهم الاحتياج قبل تحديد العمل المناسب:</p><ul class="case-list">{''.join(f'<li>{icon("check",18)} {esc(c)}</li>' for c in s['cases'])}</ul><h2>ما الذي تشمل عليه الخدمة؟</h2><div class="scope-grid">{''.join(f'<div>{icon("check",20)}<span>{esc(a)}</span></div>' for a in s['includes'])}</div><p class="note">تختلف تفاصيل التنفيذ والقطع المطلوبة بحسب الحالة الفعلية في الموقع. نناقش نطاق العمل المناسب قبل البدء.</p></article><aside class="side-panel"><span class="side-icon">{icon(s['icon'],33)}</span><h2>تحتاج {esc(s['title'])}؟</h2><p>أرسل شرحًا مختصرًا للعطل واسم الحي في الرياض، أو اتصل مباشرة.</p>{ctas(s)}<small>{icon('pin',16)} نطاق الخدمة: مدينة الرياض</small></aside></div></section>
+    <section class="section content-section"><div class="container content-grid"><article><span class="eyebrow">تفاصيل الخدمة</span><h2>حل يناسب حالة الموقع</h2><p>{esc(s['detail'])}</p><h2>متى تطلب هذه الخدمة؟</h2><p>إذا لاحظت إحدى الحالات التالية، يساعد وصف المشكلة والصور المتاحة على فهم الاحتياج قبل تحديد العمل المناسب:</p><ul class="case-list">{''.join(f'<li>{icon("check",18)} {esc(c)}</li>' for c in s['cases'])}</ul><h2>ما الذي تشمل عليه الخدمة؟</h2><div class="scope-grid">{''.join(f'<div>{icon("check",20)}<span>{esc(a)}</span></div>' for a in s['includes'])}</div><p class="note">تختلف تفاصيل التنفيذ والقطع المطلوبة بحسب الحالة الفعلية في الموقع. نناقش نطاق العمل المناسب قبل البدء.</p></article><aside class="side-panel"><span class="side-icon">{icon(s['icon'],33)}</span><h2>تحتاج {esc(s['title'])}؟</h2><p>{esc(contact_prompt)}</p>{ctas(s)}<small>{icon('pin',16)} نطاق الخدمة: مدينة الرياض</small></aside></div></section>
     <section class="section related-section"><div class="container">{section_heading('قد يفيدك أيضًا','خدمات مرتبطة')}<div class="cards-grid related-grid">{related_cards}</div><a class="text-link" href="/{s['category']}/">كل {cat[0]} {icon('arrow',19)}</a></div></section>{contact_band(s)}</main>'''
     schema=[breadcrumb_schema([('كل الخدمات','/services/'),(s['title'],path)]),{"@type":"Service","@id":canonical(path)+"#service","name":s['title'],"description":s['intro'],"serviceType":s['title'],"areaServed":service_area_schema(),"provider":{"@id":SITE+"/#business"},"url":canonical(path)}]
     return head(title,desc,path,schema)+header()+content+footer(s)
@@ -355,7 +361,7 @@ def main():
     write(Path("visit/index.html"),visit_page())
     paths=["/","/services/","/plumbing/","/electrical/","/about/","/contact/","/visit/"]+[f'/services/{s["slug"]}/' for s in SERVICES]
     write(Path("robots.txt"),f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    write(Path("sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{canonical(p)}</loc><lastmod>{LAST_UPDATED}</lastmod></url>\n' for p in paths)+'</urlset>\n')
+    write(Path("sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{canonical(p)}</loc><lastmod>{PAGE_LASTMOD.get(p, LAST_UPDATED)}</lastmod></url>\n' for p in paths)+'</urlset>\n')
     print(f"Built {len(paths)} pages for {SITE}")
 
 if __name__=="__main__":

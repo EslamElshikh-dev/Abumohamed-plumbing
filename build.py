@@ -25,7 +25,12 @@ ADMIN_ADDRESS = "3754 الجنيفي، حي المصيف، الرياض 12465، 
 ADMIN_SHORT_ADDRESS = "RHYB3754"
 SERVICE_MODE = "نستقبل العملاء في مقرنا بحي النرجس، ونزور المنازل والفلل داخل الرياض لأعمال السباكة والكهرباء والإنارة."
 LAST_UPDATED = "2026-11-24"
-PAGE_LASTMOD = {"/services/leak-repair/": "2026-12-26"}
+PAGE_LASTMOD = {
+    "/": "2026-12-27",
+    "/plumbing/": "2026-12-27",
+    "/services/drain-unclogging/": "2026-12-27",
+    "/services/leak-repair/": "2026-12-26",
+}
 
 TEMPLATES = ROOT / "templates"
 DEVELOPER_CREDIT = (TEMPLATES / "developer-credit.html").read_text(encoding="utf-8").strip()
@@ -43,7 +48,10 @@ SERVICES = [
          includes=["فحص الوصلات والمحابس والخلاطات الظاهرة", "معالجة تهريب الأنابيب بحسب موضع العطل", "استبدال القطع التالفة عند الحاجة بعد توضيحها", "مراجعة موضع الإصلاح وتشغيل المياه"],
          cases=["رطوبة حول المغسلة أو المرحاض", "تنقيط متكرر من السخان أو الخلاط", "تسرب ظاهر في تمديدات المطبخ أو الحمام"]),
     dict(slug="drain-unclogging", request="أحتاج تسليك صرف", category="plumbing", icon="pipe", title="تسليك المجاري والبالوعات", short="معالجة بطء التصريف وانسداد الأحواض والبالوعات وخطوط الصرف المنزلية.",
-         intro="عندما يتأخر نزول الماء من الحوض أو تظهر رائحة غير مألوفة من البالوعة، قد يكون السبب تراكمًا في السيفون أو انسدادًا أعمق في خط الصرف. تقدم خدمة تسليك المجاري والبالوعات بالرياض فحصًا لمكان الانسداد ثم معالجة تتناسب مع نوع الأنبوب وموضع المشكلة.",
+         description="أبو محمد لتسليك الأحواض والبالوعات المنزلية في حي النرجس وأحياء الرياض. اذكر أي مصرف يتأثر وهل يرجع الماء إلى نقطة ثانية لتنسيق الزيارة.",
+         contact_prompt="عند طلب زيارة، اذكر اسم الحي ومكان تجمع الماء. هل المشكلة في حوض المطبخ وحده، أو يرجع الماء من بالوعة الحمام وقت استعمال حوض آخر؟",
+         request_details="المصرف المتأثر (حوض أو بالوعة): \nهل المشكلة في نقطة واحدة أم أكثر؟ ",
+         intro="إذا بقي الماء في حوض المطبخ أو رجع من بالوعة الحمام، انتبه إلى المصارف المتأثرة. بطء التصريف في حوض واحد يختلف عن رجوع الماء في أكثر من نقطة. يخدم أبو محمد منازل حي النرجس وأحياء الرياض، ويفحص السيفون وخط الصرف بحسب الأعراض قبل اختيار طريقة التسليك.",
          detail="نبدأ بمراجعة نقاط الصرف الأقرب إلى المشكلة: حوض المطبخ، مغسلة الحمام، أرضية الدش، أو بالوعة الأرضية. يساعد تمييز الانسداد الموضعي من تعطل أكثر من مصرف على اختيار طريقة التعامل المناسبة. بعد إزالة العائق نتحقق من سريان الماء ونوضح الملاحظات التي قد تشير إلى تراكم متكرر أو خلل في الميل أو التوصيل، بدل الاكتفاء بفتح مؤقت للمجرى.",
          includes=["فحص الأحواض والسيفونات والبالوعات", "تحديد ما إذا كان الانسداد في نقطة واحدة أو أكثر", "إزالة العائق بحسب طبيعة خط الصرف", "اختبار التصريف بعد الانتهاء"],
          cases=["بطء تصريف حوض المطبخ", "تجمع المياه في أرضية الحمام", "عودة انسداد البالوعة بعد فترة قصيرة"]),
@@ -268,7 +276,7 @@ def home():
     faq=[("ما نطاق خدمة أبو محمد؟","نخدم العملاء داخل مدينة الرياض. أرسل اسم الحي وطبيعة الطلب عبر واتساب لتنسيق التفاصيل."),("أين أقدر أزور أبو محمد؟",f"نستقبلك في {RECEPTION_ADDRESS}. مقر المصيف مخصّص للإدارة. وتقدر تطلب زيارة منزلية داخل الرياض."),("هل يمكن إرسال صورة للعطل قبل الزيارة؟","نعم، يمكنك إرسال صورة أو شرح مختصر للمشكلة والحي عبر واتساب حتى تتضح الخدمة المطلوبة."),("هل يشمل العمل السباكة والكهرباء؟","نعم، يقدم أبو محمد خدمات سباكة وكهرباء وإنارة؛ وتشمل الأعمال الموضحة في صفحات الخدمات أعمال الإصلاح والصيانة والتركيب بحسب الحالة."),("كيف تُحدد تكلفة الخدمة؟","تختلف التكلفة بحسب نوع العمل والقطع المطلوبة وحالة الموقع، ويمكن مناقشة التفاصيل بعد وصف المشكلة أو معاينتها.")]
     faq_html=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
     content=f'''<main id="main"><section class="hero"><div class="container hero-grid"><div class="hero-copy"><span class="eyebrow hero-eyebrow"><span class="dot"></span> خدمة داخل مدينة الرياض</span><h1>أبو محمد سباك وكهربائي بالرياض.<br><em>سباكة وإنارة</em> تريح بالك.</h1><p class="hero-lead">مع أبو محمد، اطلب خدمة السباكة أو الكهرباء اللي تحتاجها في منزلك: من تسربات المياه والصرف والسخانات إلى الأعطال الكهربائية وتركيب الإنارة.</p>{ctas()}<div class="hero-micro">{icon('pin',17)} <a href="{esc(MAPS_URL)}" target="_blank" rel="noopener noreferrer">مقر الاستقبال في حي النرجس</a> <span aria-hidden="true">·</span> <span dir="ltr">{PHONE}</span></div></div><div class="hero-visual"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-pill pill-water">{icon('drop',18)} سباكة</div><div class="hero-pill pill-power">{icon('bolt',18)} كهرباء</div><img src="/assets/team.webp" width="760" height="760" alt="أفاتار ثلاثي الأبعاد لسباك وكهربائي يمثلان خدمات أبو محمد" fetchpriority="high"></div></div><div class="hero-bottom container"><span>صيانة وتركيب حسب احتياج منزلك</span><a href="#services">تعرّف على الخدمات <span aria-hidden="true">↓</span></a></div></section>
-    <section class="section intro-section"><div class="container intro-grid"><div>{section_heading('ماذا نقدم؟','خدمات البيت من الماء إلى النور','نبدأ بفهم المشكلة ثم نحدد الخدمة المناسبة لها. اختر نوع العمل واطّلع على تفاصيله قبل التواصل.')}</div><div class="intro-side"><a class="category-tile tile-water" href="/plumbing/"><span class="category-symbol">{icon('drop',36)}</span><span><strong>خدمات السباكة</strong><small>المياه · الصرف · السخانات</small></span>{icon('arrow',20)}</a><a class="category-tile tile-power" href="/electrical/"><span class="category-symbol">{icon('bolt',36)}</span><span><strong>الكهرباء والإنارة</strong><small>الأعطال · التمديدات · الإضاءة</small></span>{icon('arrow',20)}</a></div></div></section>
+    <section class="section intro-section"><div class="container intro-grid"><div>{section_heading('ماذا نقدم؟','خدمات البيت من الماء إلى النور','نبدأ بفهم المشكلة ثم نحدد الخدمة المناسبة لها. اختر نوع العمل واطّلع على تفاصيله قبل التواصل.')}</div><div class="intro-side"><a class="category-tile tile-water" href="/plumbing/"><span class="category-symbol">{icon('drop',36)}</span><span><strong>خدمات السباكة</strong><small>تسليك الصرف وإصلاح التسربات في النرجس وأحياء الرياض</small></span>{icon('arrow',20)}</a><a class="category-tile tile-power" href="/electrical/"><span class="category-symbol">{icon('bolt',36)}</span><span><strong>الكهرباء والإنارة</strong><small>الأعطال · التمديدات · الإضاءة</small></span>{icon('arrow',20)}</a></div></div></section>
     <section class="section services-section" id="services"><div class="container">{section_heading('الخدمات الأكثر طلبًا','اختر الخدمة المناسبة','كل بطاقة تفتح صفحة مستقلة فيها نطاق العمل والحالات المناسبة وطريقة طلب الخدمة.')}<div class="cards-grid">{cards}</div><a class="text-link" href="/services/">استعرض جميع الخدمات {icon('arrow',19)}</a></div></section>
     <section class="section process-section"><div class="container process-grid"><div>{section_heading('من أول رسالة إلى التنفيذ','خطوات واضحة من البداية')}<p>صف العطل وموقعه داخل الرياض. تساعدنا صورة أو تفاصيل بسيطة على فهم طلبك، ثم نتفق على خطوات المعاينة أو العمل المناسب بحسب الحالة.</p>{ctas()}</div><ol class="process-list"><li><span>01</span><div><strong>أرسل التفاصيل</strong><p>نوع المشكلة، الحي، وصورة إن توفرت.</p></div></li><li><span>02</span><div><strong>نحدد المطلوب</strong><p>نوضح نطاق الخدمة والاحتياجات قبل البدء.</p></div></li><li><span>03</span><div><strong>تنفيذ وفحص</strong><p>تنفيذ العمل ثم مراجعة التشغيل في الجزء المعالج.</p></div></li></ol></div></section>
     <section class="section business-section"><div class="container">{business_details()}</div></section>
@@ -300,9 +308,22 @@ def listing_page(category=None):
         name="جميع خدمات السباكة والكهرباء"; sub="خدمات منظمة لكل احتياج في منزلك داخل الرياض."; term="خدمات سباكة وكهرباء بالرياض"; path="/services/"; chosen=SERVICES
         title=f"خدمات السباكة والكهرباء والإنارة بالرياض | {NAME}"; desc=f"تصفح خدمات {NAME} في الرياض: كشف وإصلاح التسربات، الصرف، السخانات، المضخات، تمديدات الكهرباء، الأفياش والإنارة. اتصال وواتساب {PHONE}."
         crumb=breadcrumbs([("كل الخدمات",None)]); related=''
+    heading = name
+    intro = f"{sub} استعرض كل خدمة في صفحتها المستقلة، ثم أرسل لنا تفاصيل طلبك والحي للتنسيق."
+    contact_service = None
+    if category == "plumbing":
+        title = "أبو محمد سباك حي النرجس | خدمات السباكة المنزلية بالرياض"
+        desc = "اطلب زيارة أبو محمد للسباكة في حي النرجس وأحياء الرياض. اختر الخدمة حسب العطل، من تسليك الصرف وإصلاح التسربات إلى صيانة السخانات."
+        heading = "سباكة المنازل في حي النرجس"
+        intro = ('نزور المنازل في النرجس وأحياء الرياض. إذا تجمّع الماء في الحوض أو رجع من البالوعة، '
+                 'اطّلع على <a href="/services/drain-unclogging/"><u>خدمة تسليك الصرف</u></a>. '
+                 'وإذا لاحظت بللًا تحت المغسلة أو حول محبس، '
+                 'اختر <a href="/services/leak-repair/"><u>فحص تسربات المياه</u></a>.')
+        contact_service = {"request": "أحتاج زيارة سباك للمنزل", "request_details": "مكان المشكلة في المنزل: \nوصف العطل: "}
+
     cards=''.join(service_card(s) for s in chosen)
-    content=f'''<main id="main">{crumb}<section class="listing-hero"><div class="container"><span class="eyebrow">{term} · مدينة الرياض</span><h1>{name} <span>بالرياض</span></h1><p>{sub} استعرض كل خدمة في صفحتها المستقلة، ثم أرسل لنا تفاصيل طلبك والحي للتنسيق.</p>{ctas()}</div></section><section class="section services-section"><div class="container">{section_heading('اختر احتياجك','خدمات واضحة وتفاصيل تساعدك')}<div class="cards-grid">{cards}</div>{related}</div></section>{contact_band()}</main>'''
-    return head(title,desc,path,breadcrumb_schema([(name,path)]))+header()+content+footer()
+    content=f'''<main id="main">{crumb}<section class="listing-hero"><div class="container"><span class="eyebrow">{term} · مدينة الرياض</span><h1>{heading} <span>بالرياض</span></h1><p>{intro}</p>{ctas(contact_service)}</div></section><section class="section services-section"><div class="container">{section_heading('اختر احتياجك','خدمات واضحة وتفاصيل تساعدك')}<div class="cards-grid">{cards}</div>{related}</div></section>{contact_band(contact_service)}</main>'''
+    return head(title,desc,path,breadcrumb_schema([(name,path)]))+header()+content+footer(contact_service)
 
 def simple_page(kind):
     if kind=="about":
